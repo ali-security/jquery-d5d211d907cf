@@ -1109,6 +1109,19 @@ test( "show() after hide() should always set display to initial value (#14750)",
 	equal( div.css( "display" ), "list-item", "should get last set display value" );
 });
 
+test( "css(), hide() and show() work on elements created by jQuery.parseHTML", 3, function() {
+	var div = jQuery( jQuery.parseHTML( "<div style='display: inline'></div>" ) );
+
+	equal( div.css( "display" ), "inline", "Can get the style of a parsed element" );
+
+	div.hide();
+	equal( div[ 0 ].style.display, "none", "Can hide a parsed element" );
+
+	div.show();
+	equal( div.css( "display" ), "inline", "Can show a parsed element" );
+	div.remove();
+});
+
 // Support: IE < 11, Safari < 7
 // We have to jump through the hoops here in order to test work with "order" CSS property,
 // that some browsers do not support. This test is not, strictly speaking, correct,
